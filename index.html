@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Tu Aventura Épica en el Diseño Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(255,255,255,0.2); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.4); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            margin-top: -20px;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+        }
+
+        .chapter {
+            background: white;
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .chapter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+            border-left-color: #764ba2;
+        }
+
+        .chapter:hover::before {
+            left: 100%;
+        }
+
+        .chapter-title {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chapter-emoji {
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .subtopic {
+            margin: 15px 0;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            border-radius: 10px;
+            border-left: 3px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .subtopic:hover {
+            background: linear-gradient(135deg, #e8ebff 0%, #dde1ff 100%);
+            transform: translateX(10px);
+        }
+
+        .subtopic h4 {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 5px 5px 5px 0;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        .floating-nav {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            z-index: 100;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 8px 15px;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-item:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .final-message {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 50px 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-message h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .code-example {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-example::before {
+            content: '</>';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .floating-nav { display: none; }
+            .chapter { padding: 20px; }
+            .chapter-title { font-size: 1.5rem; }
+        }
+
+        .loading {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="floating-nav">
+        <a href="#cap1" class="nav-item">🔥 Capítulo 1</a>
+        <a href="#cap2" class="nav-item">🏗️ Capítulo 2</a>
+        <a href="#cap3" class="nav-item">🏷️ Capítulo 3</a>
+        <a href="#cap4" class="nav-item">⚡ Capítulo 4</a>
+        <a href="#cap5" class="nav-item">📝 Capítulo 5</a>
+        <a href="#cap6" class="nav-item">📸 Capítulo 6</a>
+        <a href="#cap7" class="nav-item">🔗 Capítulo 7</a>
+        <a href="#cap8" class="nav-item">📋 Capítulo 8</a>
+        <a href="#cap9" class="nav-item">📊 Capítulo 9</a>
+        <a href="#cap10" class="nav-item">🎥 Capítulo 10</a>
+        <a href="#cap11" class="nav-item">📝 Capítulo 11</a>
+        <a href="#cap12" class="nav-item">🎨 Capítulo 12</a>
+        <a href="#cap13" class="nav-item">🎯 Capítulo 13</a>
+        <a href="#cap14" class="nav-item">🎨 Capítulo 14</a>
+    </div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>🌟 Curso de Diseño Web: HTML y CSS</h1>
+            <p>Fundamentos completos para desarrolladores web</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="chapter loading" id="cap1">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">🔥</span>
+                Capítulo 1: Introducción a HTML
+            </h2>
+            <p><em>Fundamentos del lenguaje de marcado web</em></p>
+            
+            <div class="subtopic">
+                <h4>🚀 ¿Qué es HTML?</h4>
+                <p>📚 Origen y evolución del HTML<br>
+                🛠️ Editores de código</p>
+            </div>
+            
+            <div class="subtopic">
+                <h4>💻 Introducción a Visual Studio Code</h4>
+                <p>⚡ Instalación de Visual Studio Code<br>
+                ⚙️ Configuración: agregar extensiones<br>
+                🎨 Personalización: temas, fuentes, colores, menús y atajos de teclado</p>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap2">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">🏗️</span>
+                Capítulo 2: Estructura Básica HTML
+            </h2>
+            <p><em>Organización y sintaxis fundamental</em></p>
+            
+            <div class="subtopic">
+                <h4>🗂️ Organización de archivos</h4>
+                <p>📁 Creación de carpetas y subcarpetas<br>
+                📄 Creación de documentos HTML<br>
+                🔤 Sintaxis y nomenclatura</p>
+            </div>
+            
+            <div class="subtopic">
+                <h4>🧠 Cabecera de una página web</h4>
+                <p>Elementos del &lt;head&gt;</p>
+            </div>
+            
+            <div class="subtopic">
+                <h4>💪 El cuerpo de una página web</h4>
+                <p>Estructura del &lt;body&gt;</p>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap3">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">🏷️</span>
+                Capítulo 3: Elementos y Etiquetas HTML
+            </h2>
+            <p><em>Sintaxis de las etiquetas fundamentales</em></p>
+            
+            <div class="subtopic">
+                <h4>📝 Etiquetas principales</h4>
+                <div>
+                    <span class="tag">&lt;html&gt;</span> Elemento raíz<br>
+                    <span class="tag">&lt;head&gt;</span> Metadatos<br>
+                    <span class="tag">&lt;meta&gt;</span> Información adicional<br>
+                    <span class="tag">&lt;title&gt;</span> Título del documento<br>
+                    <span class="tag">&lt;link&gt;</span> Enlaces externos<br>
+                    <span class="tag">&lt;script&gt;</span> JavaScript<br>
+                    <span class="tag">&lt;body&gt;</span> Contenido visible<br>
+                    <span class="tag">&lt;header&gt;</span> Encabezado<br>
+                    <span class="tag">&lt;main&gt;</span> Contenido principal<br>
+                    <span class="tag">&lt;section&gt;</span> Secciones<br>
+                    <span class="tag">&lt;footer&gt;</span> Pie de página
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap4">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">⚡</span>
+                Capítulo 4: Atributos HTML
+            </h2>
+            <p><em>Sintaxis y aplicación de atributos</em></p>
+            
+            <div class="subtopic">
+                <h4>🎛️ Atributos principales</h4>
+                <div>
+                    <span class="tag">href</span> Enlaces y referencias<br>
+                    <span class="tag">src</span> Origen de recursos<br>
+                    <span class="tag">alt</span> Texto alternativo<br>
+                    <span class="tag">style</span> Estilos en línea<br>
+                    <span class="tag">lang</span> Idioma del contenido<br>
+                    <span class="tag">title</span> Información adicional
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap5">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">📝</span>
+                Capítulo 5: Títulos y Textos que Impactan
+            </h2>
+            <p><em>Haz que tus palabras brillen</em></p>
+            
+            <div class="subtopic">
+                <h4>🎯 Jerarquía de títulos</h4>
+                <div>
+                    <span class="tag">&lt;h1&gt;</span> El rey de los títulos<br>
+                    <span class="tag">&lt;h2&gt;</span> El príncipe heredero<br>
+                    <span class="tag">&lt;h3&gt; - &lt;h6&gt;</span> La familia real completa
+                </div>
+            </div>
+            
+            <div class="subtopic">
+                <h4>📖 Párrafos con estilo</h4>
+                <div>
+                    <span class="tag">&lt;p&gt;</span> Tu mejor amigo para textos<br>
+                    <span class="tag">&lt;br&gt;</span> Saltos de línea estratégicos<br>
+                    <span class="tag">&lt;b&gt;</span> Texto en <strong>negrita</strong><br>
+                    <span class="tag">&lt;hr&gt;</span> Líneas divisorias elegantes<br>
+                    <span class="tag">&lt;pre&gt;</span> Texto tal como lo escribes
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap6">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">📸</span>
+                Capítulo 6: Imágenes que Hablan
+            </h2>
+            <p><em>Dale vida visual a tu web</em></p>
+            
+            <div class="subtopic">
+                <h4>🖼️ Tu galería personal</h4>
+                <p><span class="tag">&lt;img&gt;</span> La etiqueta mágica de imágenes<br>
+                🎨 Formatos que debes conocer: JPG, PNG, SVG y más</p>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap7">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">🔗</span>
+                Capítulo 7: Conexiones Infinitas
+            </h2>
+            <p><em>Navegación nivel experto</em></p>
+            
+            <div class="subtopic">
+                <h4>🌐 El arte de conectar</h4>
+                <p>¿Qué son los enlaces? Tu red de transporte web<br>
+                Sintaxis que funciona siempre<br>
+                <span class="tag">target</span> Controla dónde se abren<br>
+                <span class="tag">download</span> Descarga directa<br>
+                URLs absolutas vs relativas (¡super importante!)<br>
+                Enlaces con imágenes (súper visual)<br>
+                Enlaces con botones (interacción pro)</p>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap8">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">📋</span>
+                Capítulo 8: Listas que Organizan
+            </h2>
+            <p><em>Orden y estilo en tus contenidos</em></p>
+            
+            <div class="subtopic">
+                <h4>📝 Tipos de listas ganadoras</h4>
+                <p>✅ Listas sin orden específico<br>
+                🔢 Listas numeradas<br>
+                🎯 Listas dentro de listas (¡inception!)<br>
+                ⚙️ Atributos especiales para personalizar</p>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap9">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">📊</span>
+                Capítulo 9: Tablas de Datos Épicas
+            </h2>
+            <p><em>Organiza información como un profesional</em></p>
+            
+            <div class="subtopic">
+                <h4>🗃️ Elementos esenciales</h4>
+                <div>
+                    <span class="tag">&lt;table&gt;</span> El contenedor maestro<br>
+                    <span class="tag">&lt;th&gt;</span> Encabezados que destacan<br>
+                    <span class="tag">&lt;tr&gt;</span> Filas perfectamente alineadas<br>
+                    <span class="tag">&lt;td&gt;</span> Celdas de información<br>
+                    <span class="tag">&lt;caption&gt;</span> Títulos descriptivos<br>
+                    <span class="tag">&lt;colgroup&gt; &lt;col&gt;</span> Control de columnas<br>
+                    <span class="tag">&lt;thead&gt; &lt;tbody&gt; &lt;tfoot&gt;</span> Estructura profesional
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap10">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">🎥</span>
+                Capítulo 10: Multimedia que Emociona
+            </h2>
+            <p><em>Audio y video que cautivan</em></p>
+            
+            <div class="subtopic">
+                <h4>🎬 Tu centro de entretenimiento</h4>
+                <p>🎵 HTML Audio - Sonidos increíbles<br>
+                📹 HTML Video - Películas en tu web<br>
+                🔴 Integración con YouTube - Contenido viral</p>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap11">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">📝</span>
+                Capítulo 11: Formularios Interactivos
+            </h2>
+            <p><em>Comunicación bidireccional con tus usuarios</em></p>
+            
+            <div class="subtopic">
+                <h4>📋 La etiqueta estrella &lt;form&gt;</h4>
+                <p>⚙️ Atributos que lo hacen funcionar</p>
+            </div>
+            
+            <div class="subtopic">
+                <h4>🎛️ Tipos de input súper útiles</h4>
+                <div>
+                    <span class="tag">text</span> Texto libre
+                    <span class="tag">checkbox</span> Opciones múltiples
+                    <span class="tag">radio</span> Una sola opción
+                    <span class="tag">number</span> Solo números
+                    <span class="tag">range</span> Deslizadores cool<br>
+                    <span class="tag">password</span> Seguridad invisible
+                    <span class="tag">email</span> Correos válidos
+                    <span class="tag">date</span> Fechas perfectas
+                    <span class="tag">time</span> Hora exacta
+                    <span class="tag">submit</span> El botón de envío<br>
+                    <span class="tag">reset</span> Empezar de nuevo
+                    <span class="tag">hidden</span> Información secreta
+                    <span class="tag">url</span> Enlaces válidos
+                    <span class="tag">search</span> Búsquedas poderosas
+                    <span class="tag">color</span> Paleta de colores
+                </div>
+            </div>
+            
+            <div class="subtopic">
+                <h4>🎯 Otras etiquetas geniales</h4>
+                <div>
+                    <span class="tag">&lt;textarea&gt;</span> Textos largos<br>
+                    <span class="tag">&lt;select&gt; &lt;option&gt;</span> Menús desplegables<br>
+                    <span class="tag">&lt;button&gt;</span> Botones con superpoderes<br>
+                    <span class="tag">&lt;label&gt;</span> Etiquetas descriptivas<br>
+                    <span class="tag">&lt;optgroup&gt;</span> Grupos organizados
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap12">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">🎨</span>
+                Capítulo 12: ¡Llegó CSS! El Maquillaje de la Web
+            </h2>
+            <p><em>Donde tu sitio se vuelve hermoso</em></p>
+            
+            <div class="subtopic">
+                <h4>✨ Introducción al mundo del estilo</h4>
+                <p>📝 Sintaxis CSS que debes dominar</p>
+            </div>
+            
+            <div class="subtopic">
+                <h4>🎭 Tres formas de aplicar estilos</h4>
+                <p>📄 CSS externo - Archivos separados (recomendado)<br>
+                📋 CSS interno - Dentro del HTML<br>
+                ✏️ CSS en línea - Estilo directo</p>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap13">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">🎯</span>
+                Capítulo 13: Selectores Mágicos
+            </h2>
+            <p><em>Apunta exactamente a lo que quieres cambiar</em></p>
+            
+            <div class="subtopic">
+                <h4>🔍 Tipos de selectores esenciales</h4>
+                <p>🏷️ Selectores de clase - Grupos de elementos<br>
+                🆔 Selectores de ID - Elementos únicos</p>
+            </div>
+        </div>
+
+        <div class="chapter loading" id="cap14">
+            <h2 class="chapter-title">
+                <span class="chapter-emoji">🎨</span>
+                Capítulo 14: Propiedades que Transforman
+            </h2>
+            <p><em>El arsenal completo del diseñador web</em></p>
+            
+            <div class="subtopic">
+                <h4>✍️ Tipografía increíble</h4>
+                <p>🔤 CSS para fuentes y texto<br>
+                🌐 Fuentes externas de Google Fonts</p>
+            </div>
+            
+            <div class="subtopic">
+                <h4>📏 Medidas precisas</h4>
+                <p>📐 Unidades relativas (%, em, rem)<br>
+                📊 Unidades absolutas (px, cm, mm)</p>
+            </div>
+            
+            <div class="subtopic">
+                <h4>🌈 Colores que impactan</h4>
+                <p>🎨 Propiedades de color profesionales<br>
+                🔢 Códigos RGB y HEX</p>
+            </div>
+            
+            <div class="subtopic">
+                <h4>🖼️ Elementos visuales</h4>
+                <p>📸 Manejo de imágenes con CSS<br>
+                📦 Margin y padding - El espacio perfecto<br>
+                🎭 Backgrounds espectaculares<br>
+                ✨ Bordes y sombras que destacan</p>
+            </div>
+        </div>
+
+        <div class="final-message">
+            <h2>🚀 ¡Felicidades, Futuro Diseñador Web!</h2>
+            <p><em>Has completado tu journey desde principiante hasta desarrollador web. ¡Ahora es momento de crear sitios web increíbles que conquisten internet!</em></p>
+            
+            <div class="code-example">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;title&gt;Mi Primera Web Increíble&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;¡Hola Mundo Digital!&lt;/h1&gt;
+    &lt;p&gt;Soy un futuro desarrollador web 🚀&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+            
+            <h3>💡 Próximos pasos:</h3>
+            <p>✨ Practica con proyectos personales<br>
+            🎯 Experimenta con diferentes estilos<br>
+            🌟 ¡Comparte tus creaciones con el mundo!</p>
+            
+            <p><strong>¿Listo para cambiar el mundo digital? ¡Tu aventura apenas comienza! 🌟</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // Animación de carga progresiva
+        window.addEventListener('load', function() {
+            const chapters = document.querySelectorAll('.loading');
+            chapters.forEach((chapter, index) => {
+                setTimeout(() => {
+                    chapter.style.animationDelay = `${index * 0.1}s`;
+                }, index * 100);
+            });
+        });
+
+        // Barra de progreso al hacer scroll
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Scroll suave para navegación
+        document.querySelectorAll('.nav-item').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efecto de aparición gradual
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar todos los capítulos
+        document.querySelectorAll('.chapter').forEach(chapter => {
+            observer.observe(chapter);
+        });
+    </script>
+</body>
+</html>
